@@ -610,3 +610,95 @@ body {
 #create-job:hover {
     background-color: #12559b;
 }
+
+/* Production job priority badges */
+
+.priority-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.priority-badge.critical {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.priority-badge.high {
+    background-color: #ffedd5;
+    color: #9a3412;
+}
+
+.priority-badge.medium {
+    background-color: #fef9c3;
+    color: #854d0e;
+}
+
+.priority-badge.low {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.priority-badge.hot {
+    background-color: #fce7f3;
+    color: #9d174d;
+}
+
+/* Production job status badges */
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-badge.pending {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.status-badge.in-progress {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-badge.completed {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+/* Production jobs pagination */
+
+#pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+#pagination button {
+    padding: 10px 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    background-color: white;
+    cursor: pointer;
+}
+
+#pagination button:hover:not(:disabled) {
+    background-color: #e2e8f0;
+}
+
+#pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#page-info {
+    font-size: 14px;
+    font-weight: bold;
+}
