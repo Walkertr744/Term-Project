@@ -1,4 +1,4 @@
-import { getAllJobs , getJobCount , addJob } from "../models/jobs.js";
+import { getAllJobs , getJobCount , addJob ,updateJob ,deleteJob} from "../models/jobs.js";
 
 async function getJobs(req,res) {
     try{
@@ -77,9 +77,9 @@ async function createJob(req, res) {
         }
 
         // Validate status
-        if (!['Pending', 'In Progress', 'Completed'].includes(status)) {
+        if (!['not-started', 'setup', 'in-production', 'completed'].includes(status)) {
             return res.status(400).json({
-                error: 'Invalid job status.'
+             error: 'Invalid job status.'
             });
         }
 
@@ -117,4 +117,108 @@ async function createJob(req, res) {
     }
 }
 
-export { getJobs , createJob };
+async function editJob(req, res) {
+    try {
+        const id = Number(req.params.id);
+
+        const {
+            quantity,
+            due_date,
+            status,
+            hot_job
+        } = req.body || {};
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({
+                error: 'Invalid job ID.'
+            });
+        }
+
+        if (!Number.isInteger(Number(quantity)) ||
+            Number(quantity) <= 0 ||
+            quantity === null ||
+            quantity === '') {
+            return res.status(400).json({
+                error: 'Quantity must be a positive whole number.'
+            });
+        }
+
+        if (typeof due_date !== 'string' ||
+            due_date.trim() === '' ||
+            Number.isNaN(Date.parse(due_date))) {
+            return res.status(400).json({
+                error: 'Invalid due date.'
+            });
+        }
+
+        if (!['not-started', 'setup', 'in-production', 'completed'].includes(status)) {
+            return res.status(400).json({
+                error: 'Invalid job status.'
+            });
+        }
+
+        if (typeof hot_job !== 'boolean') {
+            return res.status(400).json({
+                error: 'HOT job must be true or false.'
+            });
+        }
+
+        const updatedJob = await updateJob(id, {
+            quantity: Number(quantity),
+            due_date,
+            status,
+            hot_job
+        });
+
+        if (!updatedJob) {
+            return res.status(404).json({
+                error: 'Production job not found.'
+            });
+        }
+
+        res.status(200).json(updatedJob);
+
+    } catch (error) {
+        console.error('Error updating job:', error.message);
+
+        res.status(500).json({
+            error: 'Failed to update production job.'
+        });
+    }
+}
+
+
+async function removeJob(req, res) {
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({
+                error: 'Invalid job ID.'
+            });
+        }
+
+        const deletedJob = await deleteJob(id);
+
+        if (!deletedJob) {
+            return res.status(404).json({
+                error: 'Production job not found.'
+            });
+        }
+
+        res.status(200).json({
+            message: 'Production job deleted successfully!',
+            job: deletedJob
+        });
+
+    } catch (error) {
+        console.error('Error deleting job:', error.message);
+
+        res.status(500).json({
+            error: 'Failed to delete production job.'
+        });
+    }
+}
+
+
+export { getJobs , createJob , editJob , removeJob};

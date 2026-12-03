@@ -45,4 +45,38 @@ async function addJob(job) {
 
     return result.rows[0];
 }
-export {getAllJobs,getJobCount,addJob};
+
+async function updateJob(id, job) {
+
+    const result = await pool.query(
+        `UPDATE jobs
+         SET quantity = $1,
+             due_date = $2,
+             status = $3,
+             hot_job = $4
+         WHERE id = $5
+         RETURNING *`,
+        [
+            job.quantity,
+            job.due_date,
+            job.status,
+            job.hot_job,
+            id
+        ]
+    );
+
+    return result.rows[0];
+}
+
+async function deleteJob(id) {
+
+    const result = await pool.query(
+        `DELETE FROM jobs
+         WHERE id = $1
+         RETURNING *`,
+        [id]
+    );
+
+    return result.rows[0];
+}
+export {getAllJobs,getJobCount,addJob,updateJob,deleteJob};

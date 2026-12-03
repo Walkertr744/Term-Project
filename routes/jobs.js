@@ -1,13 +1,19 @@
 import express from 'express';
-import { getJobs , createJob} from '../controllers/jobController.js';
+import { getJobs , createJob , editJob , removeJob} from '../controllers/jobController.js';
+import { requireJobPermission } from '../middleware/auth.js';
 
 const router = express.Router();
 
-// Get all production jobs
+// Retrieve production jobs
 router.get('/', getJobs);
-router.post('/', (req, res, next) => {
-    return res.status(403).json({
-        error: 'Manager authorization is not configured yet.'
-    });
-});
+
+// Create a production job
+router.post('/', requireJobPermission, createJob);
+
+// Update a production job
+router.put('/:id', requireJobPermission ,editJob);
+
+//Delete a production job
+router.delete('/:id',requireJobPermission, removeJob)
+
 export default router;

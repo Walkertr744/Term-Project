@@ -25,17 +25,10 @@
                 <a href="employees.html">Employees</a>
                 <a href="#tool-of-the-day">API Data</a>
                 <a href="settings.html">Settings</a>
+                <a id="logout-button">Log Out</a>
             </nav>
         
         </aside>
-
-
-
-
-
-
-
-
 
         <main id="dashboard-content">
 
@@ -301,7 +294,7 @@
             </div>
 
             <div id="job-form-actions">
-                <button type="button" id="cancel-job">Cancel</button>
+                <button type="button" id="close-add-job">Cancel</button>
                 <button type="submit" id="create-job">+ Create Job</button>
             </div>
 
@@ -310,5 +303,83 @@
     </div>
 
 </div>
+
+
+<!-- Edit Production Job Modal -->
+<div id="edit-job-modal">
+
+    <div id="edit-job-modal-content">
+
+        <header id="edit-job-modal-header">
+            <h2><span>//</span> Edit Production Job</h2>
+            <button type="button" id="close-edit-job">×</button>
+        </header>
+
+        <p>Update the production job details below.</p>
+
+        <form id="edit-job-form">
+
+            <div id="edit-job-fields">
+
+                <div class="form-field">
+                    <label for="edit-job-number">Job Number</label>
+                    <input type="text" id="edit-job-number" readonly>
+                </div>
+
+                <div class="form-field">
+                    <label for="edit-part-number">Part Number</label>
+                    <input type="text" id="edit-part-number" readonly>
+                </div>
+
+                <div class="form-field">
+                    <label for="edit-revision">Revision Level</label>
+                    <input type="text" id="edit-revision" readonly>
+                </div>
+
+                <div class="form-field">
+                    <label for="edit-start-date">Start Date</label>
+                    <input type="date" id="edit-start-date" readonly>
+                </div>
+
+                <div class="form-field">
+                    <label for="edit-quantity">Quantity</label>
+                    <input type="number" id="edit-quantity" min="1" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="edit-due-date">Due Date</label>
+                    <input type="date" id="edit-due-date" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="edit-status">Production Status</label>
+                    <select id="edit-status">
+                        <option value="not-started">Not Started</option>
+                        <option value="setup">Setup</option>
+                        <option value="in-production">In Production</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div id="edit-hot-job">
+                <input type="checkbox" id="edit-hot-job-checkbox">
+                <label for="edit-hot-job-checkbox">
+                    🔥 Designate as HOT Job
+                </label>
+            </div>
+
+            <div id="edit-job-actions">
+                <button type="button" id="cancel-edit-job">Cancel</button>
+                <button type="submit" id="save-edit-job">Save Changes</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
 </body>
 </html>
