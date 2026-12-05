@@ -49,8 +49,8 @@
                         <span id="profile-icon">👤</span>
 
                         <div id="employee-info">
-                            <h3 id="employee-name">David Clapp</h3>
-                            <p id="employee-role">Production Manager</p>
+                            <span id="logged-in-name">Loading...</span>
+                            <span id="logged-in-role">Loading...</span>
                         </div>
 
                          <button id="profile-button" aria-label="Profile menu">▼</button>
@@ -120,8 +120,6 @@
 
                         <div id="jobs-actions">
                             <button id="add-job-button">+ Add Job</button>
-                            <button id="import-button">Import</button>
-                            <button id="export-button">Export</button>
                         </div>
 
                     </header>
@@ -133,6 +131,7 @@
 
                             <select id="priority-filter">
                                 <option value="all">All Priorities</option>
+                                <option value="hot">HOT 🔥</option>
                                 <option value="critical">Critical</option>
                                 <option value="high">High</option>
                                 <option value="medium">Medium</option>
@@ -162,11 +161,6 @@
                                 <option value="7">Next 7 Days</option>
                                 <option value="30">Next 30 Days</option>
                             </select>
-                        </div>
-
-                        <div id="hot-job-filter">
-                            <input type="checkbox" id="hot-only">
-                            <label for="hot-only">Show Hot Jobs Only</label>
                         </div>
 
                     </div>

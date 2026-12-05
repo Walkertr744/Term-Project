@@ -1,8 +1,10 @@
 import express from 'express';
-import { getJobs , createJob , editJob , removeJob} from '../controllers/jobController.js';
+import { getJobs , createJob , editJob , removeJob , getDashboardStats} from '../controllers/jobController.js';
 import { requireJobPermission } from '../middleware/auth.js';
 
 const router = express.Router();
+
+router.get('/stats', getDashboardStats);
 
 // Retrieve production jobs
 router.get('/', getJobs);

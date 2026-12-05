@@ -1,34 +1,52 @@
 let currentPage = 1;
 let totalPages = 1;
 let selectedJobId = null;
+let currentSearch = '';
+let currentStatus = 'all';
+let currentPriority = 'all';
+let currentDue = 'all';
 
 function calculatePriority(job) {
 
-    if (job.hot_job) {
-        return '🔥 HOT';
+    // Manually designated HOT jobs always take priority.
+    if (job.hot_job === true) {
+        return 'HOT 🔥';
     }
 
+    // Get today's calendar date.
     const today = new Date();
-    today.setHours(0, 0, 0, 0);
 
-    const dueDate = new Date(job.due_date);
-    dueDate.setHours(0, 0, 0, 0);
-
-    const daysRemaining = Math.ceil(
-        (dueDate - today) / (1000 * 60 * 60 * 24)
+    const todayUTC = Date.UTC(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate()
     );
 
-    if (daysRemaining <= 3) {
-        return 'Critical';
+    // PostgreSQL dates may arrive as ISO timestamps.
+    const dueDate = new Date(job.due_date);
+
+    const dueUTC = Date.UTC(
+        dueDate.getUTCFullYear(),
+        dueDate.getUTCMonth(),
+        dueDate.getUTCDate()
+    );
+
+    // Calculate the difference in whole calendar days.
+    const daysLeft = Math.round(
+        (dueUTC - todayUTC) / (1000 * 60 * 60 * 24)
+    );
+
+    if (daysLeft <= 3) {
+        return 'critical';
     }
-    else if (daysRemaining <= 7) {
-        return 'High';
+    else if (daysLeft <= 7) {
+        return 'high';
     }
-    else if (daysRemaining <= 14) {
-        return 'Medium';
+    else if (daysLeft <= 14) {
+        return 'medium';
     }
     else {
-        return 'Low';
+        return 'low';
     }
 }
 
@@ -96,7 +114,7 @@ function displayJobs(jobs) {
         row.querySelector('.delete-btn').addEventListener('click', function() {
             deleteProductionJob(job);
         });
-        
+
         tableBody.appendChild(row);
 
     });
@@ -118,10 +136,55 @@ document.getElementById('next-page').addEventListener('click', () => {
 
 });
 
+
+async function loadDashboardStats() {
+
+    try {
+        const response = await fetch('/api/jobs/stats');
+
+        if (!response.ok) {
+            throw new Error('Failed to load dashboard stats');
+        }
+
+        const stats = await response.json();
+
+        document.getElementById('total-jobs').textContent = stats.totalJobs;
+        document.getElementById('due-this-week').textContent = stats.dueThisWeek;
+        document.getElementById('hot-jobs').textContent = stats.hotJobs;
+        document.getElementById('machines-running').textContent = stats.machinesRunning;
+
+    }
+    catch (error) {
+        console.error('Error loading dashboard statistics:', error.message);
+    }
+}
+
+
+async function loadCurrentUser() {
+
+    try {
+        const response = await fetch('/api/auth/me');
+
+        if (!response.ok) {
+            throw new Error('Unable to load current user.');
+        }
+
+        const user = await response.json();
+
+        document.getElementById('logged-in-name').textContent = user.name;
+
+        document.getElementById('logged-in-role').textContent = user.role;
+
+    }
+    catch (error) {
+        console.error('Error loading current user:', error.message);
+    }
+}
+
+
 async function loadJobs(page = 1) {
     try {
-        const response = await fetch(`/api/jobs?page=${page}`);
-
+        const response = await fetch(`/api/jobs?page=${page}&search=${encodeURIComponent(currentSearch)}&status=${currentStatus}&priority=${currentPriority}&due=${currentDue}`);
         if (!response.ok) {
             throw new Error('Failed to load jobs');
         }
@@ -129,6 +192,7 @@ async function loadJobs(page = 1) {
         const data = await response.json();
 
         displayJobs(data.jobs);
+        loadDashboardStats();
 
         currentPage = data.currentPage;
         totalPages = data.totalPages;
@@ -144,9 +208,8 @@ async function loadJobs(page = 1) {
             console.error('Error loading jobs:', error.message);
         }
     }
-
 loadJobs();
-
+loadCurrentUser();
 document.getElementById('logout-button').addEventListener('click', async function(event) {
 
     event.preventDefault();
@@ -322,3 +385,35 @@ async function deleteProductionJob(job) {
         alert('Unable to delete production job.');
     }
 }
+
+document.getElementById('job-search').addEventListener('input', function() {
+
+    currentSearch = this.value.trim();
+
+    loadJobs(1);
+
+});
+
+document.getElementById('status-filter').addEventListener('change', function() {
+
+    currentStatus = this.value;
+
+    loadJobs(1);
+
+});
+
+document.getElementById('priority-filter').addEventListener('change', function() {
+
+    currentPriority = this.value;
+
+    loadJobs(1);
+
+});
+
+document.getElementById('due-filter').addEventListener('change', function() {
+
+    currentDue = this.value;
+
+    loadJobs(1);
+
+});

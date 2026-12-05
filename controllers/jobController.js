@@ -1,8 +1,12 @@
-import { getAllJobs , getJobCount , addJob ,updateJob ,deleteJob} from "../models/jobs.js";
+import { getAllJobs , getJobCount , addJob ,updateJob ,deleteJob, getJobStats} from "../models/jobs.js";
 
 async function getJobs(req,res) {
     try{
         const page = Number(req.query.page || 1);
+        const search = req.query.search || '';
+        const status = req.query.status || 'all';
+        const priority = req.query.priority || 'all';
+        const due = req.query.due || 'all';
 
         if (!Number.isInteger(page) || page < 1) {
             return res.status(400).json({
@@ -10,8 +14,8 @@ async function getJobs(req,res) {
             });
         }
 
-        const jobs =  await getAllJobs(page);
-        const totalJobs = await getJobCount();
+        const jobs =  await getAllJobs(page,search,status,priority,due);
+        const totalJobs = await getJobCount(search,status,priority,due);
 
         res.status(200).json({
             jobs: jobs,
@@ -219,6 +223,20 @@ async function removeJob(req, res) {
         });
     }
 }
+async function getDashboardStats(req, res) {
 
+    try {
+        const stats = await getJobStats();
 
-export { getJobs , createJob , editJob , removeJob};
+        res.json(stats);
+    }
+    catch (error) {
+        console.error('Error loading dashboard stats:', error.message);
+
+        res.status(500).json({
+            error: 'Unable to load dashboard statistics.'
+        });
+    }
+}
+
+export { getJobs , createJob , editJob , removeJob , getDashboardStats};

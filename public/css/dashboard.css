@@ -814,3 +814,51 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* Production Job Action Buttons */
+
+.edit-btn,
+.delete-btn {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-right: 5px;
+}
+
+/* Edit Button */
+
+.edit-btn {
+    background-color: #e0efff;
+    color: #1d4ed8;
+}
+
+.edit-btn:hover {
+    background-color: #bfdbfe;
+}
+
+/* Delete Button */
+
+.delete-btn {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.delete-btn:hover {
+    background-color: #fecaca;
+}
+
+/* Keyboard Accessibility */
+
+.edit-btn:focus-visible,
+.delete-btn:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+#logged-in-name{
+    font-weight: 700;
+    font-size: 18px;
+}
