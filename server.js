@@ -2,6 +2,7 @@ import express from 'express';
 import pool from './models/database.js';
 import jobsRouter from './routes/jobs.js';
 import authRouter from './routes/auth.js';
+import employeesRouter from './routes/employees.js';
 import { requireLogin } from './middleware/auth.js';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -21,6 +22,19 @@ app.get('/dashboard.html', requireLogin, (req, res) => {
     res.sendFile(path.join(publicFolder, 'dashboard.html'));
 });
 
+
+app.get('/employees.html', requireLogin, (req, res) => {
+
+    if (req.user.can_add_employees !== true) {
+        return res.status(403).send(
+            'Access denied. You do not have permission to manage employees.'
+        );
+    }
+
+    res.sendFile(path.join(publicFolder, 'employees.html'));
+});
+
+
 app.use(express.static(publicFolder));
 
 try{
@@ -35,6 +49,7 @@ catch(error){
 
 app.use('/api/jobs', requireLogin, jobsRouter);
 app.use('/api/auth', authRouter);
+app.use('/api/employees', employeesRouter);
 
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);

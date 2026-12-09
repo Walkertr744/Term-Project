@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employees | MachineFlow</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <main class="employees-page">
+        <a href="/dashboard.html"class="back-link">← Back to Dashboard</a>
+
+        <div class="employees-header">
+            <div>
+                <h1>Employee Management</h1>
+                <p>Manage employee accounts and permissions.</p>      
+            </div>
+
+            <button id="add-employee-button" type="button">
+                + Add Employee
+            </button>
+        </div>
+
+        <div class="employees-table-container">
+            <table class="employees-table">
+                <thead>
+                    <tr>
+                        <th>Employee #</th>
+                        <th>Name</th>
+                        <th>Role</th>
+                        <th>Manage Jobs</th>
+                        <th>Manage Employees</th>
+                    </tr>
+                </thead>
+
+                <tbody id="employees-table-body">
+                    <tr>
+                        <td colspan="5">Employee records will appear here.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+<!-- Add Employee Modal -->
+<div id="employee-modal" class="employee-modal">
+
+    <div class="employee-modal-content">
+
+        <div class="employee-modal-header">
+            <h2>Add New Employee</h2>
+            <button type="button" id="close-employee-modal">&times;</button>
+        </div>
+
+        <form id="add-employee-form">
+
+            <label for="employee-number">Employee Number</label>
+            <input type="text" id="employee-number" required>
+
+            <label for="employee-name">Full Name</label>
+            <input type="text" id="employee-name" required>
+
+            <label for="employee-password">Temporary Password</label>
+            <input type="password" id="employee-password" minlength="12" required>
+
+            <label for="employee-role">Role</label>
+            <select id="employee-role" required>
+                <option value="Employee">Employee</option>
+                <option value="Production Manager">Production Manager</option>
+            </select>
+
+            <label>
+                <input type="checkbox" id="employee-can-add-jobs">
+                Can Manage Production Jobs
+            </label>
+
+            <label>
+                <input type="checkbox" id="employee-can-add-employees">
+                Can Manage Employees
+            </label>
+
+            <div class="employee-modal-actions">
+                <button type="button" id="cancel-employee">Cancel</button>
+                <button type="submit">Create Employee</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+    </main>
+    <script src="/js/employees.js"></script>
+</body>
+</html>

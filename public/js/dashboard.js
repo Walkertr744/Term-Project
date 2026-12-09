@@ -417,3 +417,75 @@ document.getElementById('due-filter').addEventListener('change', function() {
     loadJobs(1);
 
 });
+
+
+async function loadToolOfTheDay() {
+
+    const tools = [
+        'Lathe',
+        'Milling_machine',
+        'Drill',
+        'Grinding_machine',
+        'Computer_numerical_control',
+        'Cutting_tool',
+        'Vernier_scale'
+    ];
+
+    const today = new Date();
+
+    const dayNumber = Math.floor(
+        Date.UTC(
+            today.getFullYear(),
+            today.getMonth(),
+            today.getDate()
+        ) / 86400000
+    );
+
+    const tool = tools[dayNumber % tools.length];
+
+    try {
+        const response = await fetch(
+            `https://en.wikipedia.org/api/rest_v1/page/summary/${tool}`
+        );
+
+        if (!response.ok) {
+            throw new Error('Wikipedia request failed');
+        }
+
+        const data = await response.json();
+
+        const toolImage = document.getElementById('tool-image');
+
+        if (data.thumbnail && data.thumbnail.source) {
+            toolImage.src = data.thumbnail.source;
+            toolImage.alt = data.title;
+            toolImage.hidden = false;
+        }
+        else {
+            toolImage.hidden = true;
+        }
+
+        document.getElementById('tool-name').textContent =
+            data.title;
+
+        document.getElementById('tool-description').textContent =
+            data.extract;
+
+        const link = document.getElementById('tool-link');
+
+        link.href = data.content_urls.desktop.page;
+        link.hidden = false;
+
+    }
+    catch (error) {
+        console.error('Tool of the Day error:', error.message);
+
+        document.getElementById('tool-name').textContent =
+            'Tool unavailable';
+
+        document.getElementById('tool-description').textContent =
+            'Unable to load today\'s tool from Wikipedia.';
+    }
+}
+
+loadToolOfTheDay();
