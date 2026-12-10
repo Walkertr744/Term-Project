@@ -158,6 +158,6 @@ Artificial intelligence (AI) was used throughout the development of MachineFlow 
 
 AI assistance was used to explore new programming concepts, understand unfamiliar technologies, troubleshoot errors, and learn alternative approaches to implementing application features. It was particularly helpful with CSS styling, improving the user interface, and understanding and implementing authentication, password hashing, session management, and user permissions.
 
-Rather than relying solely on AI-generated solutions, I used these interactions as soctratical opportunities to expand my programming knowledge through questions and have a better understanding of how different components of a full-stack application work together.
+Rather than relying solely on AI-generated solutions, I used these interactions as socratical opportunities to expand my programming knowledge through questions and have a better understanding of how different components of a full-stack application work together.
 
 AI served as a valuable educational and troubleshooting tool throughout the project, helping me learn and apply techniques that extended beyond my previous programming experience.
